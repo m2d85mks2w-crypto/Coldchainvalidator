@@ -26,3 +26,9 @@ if uploaded:
     st.download_button("Download Report", report, "report.txt")
     st.subheader("Temperature Graph")
     st.line_chart(df["temp_c"])
+
+    st.subheader("Humidity Graph")
+    st.line_chart(df["humidity"])
+
+    st.subheader("Pressure Graph")
+    st.line_chart(df["pressure"])
