@@ -1,0 +1,17 @@
+import pandas as pd
+
+def validate_df(df):
+    errors = []
+    required = ["timestamp", "temp_c", "humidity", "location"]
+    for col in required:
+        if col not in df.columns:
+            errors.append(f"Missing column: {col}")
+    if errors:
+        return False, errors
+    if df["temp_c"].min() < 2 or df["temp_c"].max() > 8:
+        errors.append("Temperature out of range 2 to 8-Cold chain Breached")
+    if df.isnull().sum().sum() > 0:
+        errors.append("Missing values found")
+    if errors:
+        return False, errors
+    return True, ["All checks passed"]
