@@ -12,6 +12,8 @@ def validate_df(df):
         errors.append("Temperature out of range 2 to 8-Cold chain Breached")
     if df["humidity"].min() < 60 or df["humidity"].max() > 70:
         errors.append("Humidity out of range 60 to 70 - Humidity Breached")
+    if df["pressure"].min() < 1000 or df["pressure"].max() > 1020:
+        errors.append("Pressure out of range 1000 to 1020 - Pressure Breached")
     if df.isnull().sum().sum() > 0:
         errors.append("Missing values found")
     if errors:
