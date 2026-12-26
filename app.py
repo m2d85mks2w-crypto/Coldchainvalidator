@@ -8,7 +8,7 @@ st.title("Cold Chain Validator")
 uploaded = st.file_uploader("Upload CSV file", type=["csv"])
 
 if uploaded:
-    df = pd.read_csv(uploaded)
+    df = pd.read_csv(uploaded, encoding='latin1')
     st.write("Preview:", df.head())
     
     is_valid, messages = validate_df(df)
