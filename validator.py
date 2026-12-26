@@ -10,6 +10,8 @@ def validate_df(df):
         return False, errors
     if df["temp_c"].min() < 2 or df["temp_c"].max() > 8:
         errors.append("Temperature out of range 2 to 8-Cold chain Breached")
+    if df["humidity"].min() < 60 or df["humidity"].max() > 70:
+        errors.append("Humidity out of range 60 to 70 - Humidity Breached")
     if df.isnull().sum().sum() > 0:
         errors.append("Missing values found")
     if errors:
